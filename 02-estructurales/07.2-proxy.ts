@@ -34,12 +34,12 @@ class ConfidentialDocument implements Document {
 // 3. Clase Proxy - DocumentProxy
 class DocumentProxy implements Document {
   private document: ConfidentialDocument;
+  private mustHaveRoles: string[];
 
-  constructor(document: ConfidentialDocument) {
+  constructor(document: ConfidentialDocument, mustHaveRoles: string[]) {
     this.document = document;
+    this.mustHaveRoles = mustHaveRoles;
   }
-
-  private mustHaveRoles: string[] = ['admin', 'root'];
 
   // TODO: Implementar el constructor de la clase DocumentProxy
 
@@ -85,7 +85,7 @@ function main() {
   const confidentialDoc = new ConfidentialDocument(
     'Este es el contenido confidencial del documento.'
   );
-  const proxy = new DocumentProxy(confidentialDoc);
+  const proxy = new DocumentProxy(confidentialDoc, ['admin', 'rrot']);
 
   const user1 = new User('Juan', 'user');
   const user2 = new User('Ana', 'admin');
